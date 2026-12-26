@@ -1,0 +1,63 @@
+Local run using the pinned Lean and prebuilt Mathlib dependencies (Windows).
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+1/24  Blocks  (11 reports)
+2/24  Denominator  (7 reports)
+3/24  Descent  (6 reports)
+4/24  Falling  (4 reports)
+5/24  Grid  (11 reports)
+6/24  Rows  (13 reports)
+7/24  Selection  (1 reports)
+8/24  Tail  (6 reports)
+9/24  Join  (5 reports)
+10/24  Minors  (6 reports)
+11/24  RealCutoff  (1 reports)
+12/24  RecurrenceData  (1 reports)
+13/24  RootList  (1 reports)
+14/24  Low  (4 reports)
+15/24  Power  (6 reports)
+16/24  RecurrenceDivision  (5 reports)
+17/24  Shift  (6 reports)
+18/24  Frame  (3 reports)
+19/24  Minimal  (2 reports)
+20/24  ShiftRows  (7 reports)
+21/24  Raise  (2 reports)
+22/24  Recurrence  (14 reports)
+23/24  ShiftDescent  (4 reports)
+24/24  Main  (4 reports)
+'audited_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectionSeven.truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectionSeven.positive_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectionSeven.real_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+25 replayed in <build>\Kuperberg\Blocks.olean
+15 replayed in <build>\Kuperberg\Denominator.olean
+13 replayed in <build>\Kuperberg\Descent.olean
+15 replayed in <build>\Kuperberg\Falling.olean
+44 replayed in <build>\Kuperberg\Grid.olean
+47 replayed in <build>\Kuperberg\Rows.olean
+15 replayed in <build>\Kuperberg\Selection.olean
+48 replayed in <build>\Kuperberg\Tail.olean
+69 replayed in <build>\Kuperberg\Join.olean
+38 replayed in <build>\Kuperberg\Minors.olean
+1 replayed in <build>\Kuperberg\RealCutoff.olean
+25 replayed in <build>\Kuperberg\RecurrenceData.olean
+3 replayed in <build>\Kuperberg\RootList.olean
+4 replayed in <build>\Kuperberg\Low.olean
+20 replayed in <build>\Kuperberg\Power.olean
+Compiler execution helper DirectionSeven.Recurrence.quotient._unsafe_rec, unsafe=false, partial=true
+60 replayed in <build>\Kuperberg\RecurrenceDivision.olean
+47 replayed in <build>\Kuperberg\Shift.olean
+19 replayed in <build>\Kuperberg\Frame.olean
+22 replayed in <build>\Kuperberg\Minimal.olean
+30 replayed in <build>\Kuperberg\ShiftRows.olean
+8 replayed in <build>\Kuperberg\Raise.olean
+61 replayed in <build>\Kuperberg\Recurrence.olean
+9 replayed in <build>\Kuperberg\ShiftDescent.olean
+10 replayed in <build>\Kuperberg\Main.olean
+Replayed DirectionSeven.truncation
+Replayed DirectionSeven.positive_liminf
+Replayed DirectionSeven.real_cutoff
+Kernel replay completed, 648 local constants, 24 modules.
+Excluded compiler execution helpers: 1
+
+PASS: 24 modules, 130 reports, 4 interface checks, kernel replay.

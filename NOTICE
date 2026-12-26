@@ -1,0 +1,13 @@
+Primary pseudo-polynomials on sets of primes of positive lower density
+Guoyu Wen, 2026
+
+The Apache License, Version 2.0 applies to the original code to the extent
+the contributor holds the relevant rights. It does not cover the research
+paper or external dependencies. No license to third-party sources cited
+in REFERENCES.md is implied.
+
+verification/Replay.lean adapts Lean 4.37.1 LeanChecker.lean.
+Copyright (c) 2023 Kim Morrison. All rights reserved.
+Authors: Kim Morrison and Sebastian Ullrich.
+Adaptations include module loading, target checks, and the restriction of
+skipped compiler helpers. See verification/LeanChecker-LICENSE.txt.

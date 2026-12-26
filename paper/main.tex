@@ -1,0 +1,851 @@
+% Compile twice with pdflatex. No external files are needed.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,46,62}
+\definecolor{pine}{RGB}{0,91,87}
+\usepackage[colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,
+  pdfauthor={Guoyu Wen},pdftitle={Primary pseudo-polynomials on sets of primes of positive lower density}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt plus 1pt}
+\clubpenalty=9000
+\widowpenalty=9000
+\raggedbottom
+\pagestyle{myheadings}
+\markboth{Guoyu Wen}{\textnormal{\small\textsc{Guoyu Wen}\qquad Primary pseudo-polynomials on sets of primes}}
+\title{\vspace{-1.7em}\color{ink}\bfseries Primary pseudo-polynomials on sets of primes\\[3pt] of positive lower density}
+\author{Guoyu Wen}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+\begin{abstract}
+Let $\mathcal P$ be a set of primes for which
+$\beta=\liminf_{x\to\infty} x^{-1}\sum_{p\in\mathcal P,\,p\le x}\log p>0$.
+Suppose that an integer sequence satisfies
+$a_{n+p}\equiv a_n\pmod p$ for every $p\in\mathcal P$ and $n\ge0$.
+We prove that if $\limsup_{n\to\infty}|a_n|^{1/n}<e^\beta$, then a
+single polynomial over $\mathbb Q$ gives all the terms of the sequence.
+This proves Kuperberg's conjecture when the density exists and
+also covers prime sets with oscillating density. The proof uses an
+integral minor to control denominators and a count of pairs of lattice
+points to split a polynomial attached to a recurrence. A finite product
+then bounds the last nonzero initial difference modulo arbitrarily
+large primes in $\mathcal P$.
+\end{abstract}
+
+\section{The theorem and the cutoff problem}
+
+Let $\mathbb N=\{0,1,\ldots\}$. For a set $\mathcal P$ of primes write
+\[
+ \theta_{\mathcal P}(x)=\sum_{\substack{p\le x\\p\in\mathcal P}}\log p,
+ \qquad \beta=\liminf_{x\to\infty}\frac{\theta_{\mathcal P}(x)}{x}.
+\]
+Throughout, lower density refers to this normalization.
+For an integer sequence $a=(a_n)_{n\ge0}$ put
+$\rho=\limsup_{n\to\infty}|a_n|^{1/n}$.
+
+\begin{theorem}\label{thm:main}
+Suppose $\beta>0$ and
+\[
+ a_{n+p}\equiv a_n\pmod p \quad(n\ge0,\ p\in\mathcal P).
+\]
+If $\rho<e^\beta$, there is an $f\in\mathbb Q[T]$ such that
+$a_n=f(n)$ for every $n\ge0$.
+\end{theorem}
+
+Kuperberg \cite[Definition~1.6 and Conjecture~1.7]{Kuperberg2022}
+asked for this conclusion under the hypothesis
+$\theta_{\mathcal P}(x)=\alpha x+o(x)$, with $\alpha>0$.
+Her Theorem~1.8 gives it for
+$\rho<\exp((\sqrt7/3-1/6)\alpha)$.
+We use the definition in the published article.
+The lower limit in Theorem~\ref{thm:main} makes a difference even
+if one is free to pass to a subset of the available primes.
+For example, the primes in the union of the intervals
+$(4^k,2\cdot4^k]$, $k\ge0$, have lower density $1/3$,
+yet no subset has a positive density limit (Section~9).
+
+Ruzsa's original problem \cite{Ruzsa1971} imposes the congruence for
+all positive steps. For the set of all primes, our assertion is the
+stronger prime-step statement formulated by Delaygue and Rivoal
+\cite[Conjecture~2]{DelaygueRivoal2021} and proved in Shen's
+preprint \cite[Theorem~1.1]{Shen2026Ruzsa}. For earlier progress
+under an analytic hypothesis, see \cite[Theorem~1.1]{Delaygue2026}.
+Our argument builds on Shen's uniform cutoff, determinant estimates,
+control of denominators and use of two residue digits.
+We give a proof by polynomial elimination and finite determinants.
+In particular, a single minor bounds a common denominator for an entire
+family of coordinate rows (Section~3). A falling factorial and a
+lattice point count yield rational splitting without a differential
+system (Sections~4 and~5). We then choose rows whose indices admit
+descent by $p$ and compare two expressions for one finite product
+(Sections~7 and~8).
+
+\paragraph{Initial differences.}
+Write $(\Delta a)_n=a_{n+1}-a_n$, $b_j=(\Delta^j a)_0$ and
+$B_j(T)=\binom Tj$, with $B_0=1$. We use the elementary identities
+\[
+ a_n=\sum_{j=0}^n\binom nj b_j,\qquad
+ p\mid b_j\quad(p\in\mathcal P,\ j\ge p). \tag{1}
+\]
+Indeed, the shift on $a$ is $1+\Delta$, and in characteristic $p$
+its $p$th power is $1+\Delta^p$. Thus $\Delta^p a$ vanishes
+modulo $p$, as do all its further differences.
+For the converse characterization see
+\cite[Theorem~1(i) and Section~3]{DelaygueRivoal2021}.
+
+For fixed $j$, (1) gives only finitely many prime divisors of $b_j$.
+Following \cite[(1.5)]{Shen2026Ruzsa}, we seek a cutoff independent
+of the prime. Specifically, we shall prove
+\[
+ \exists D\in\mathbb N\quad\forall U\in\mathbb N\quad
+ \exists p\in\mathcal P,\quad p>U,\qquad
+ p\mid b_j\quad\text{for every } j>D. \tag{2}
+\]
+Once (2) holds, fixing $j>D$ and taking $U=|b_j|$ forces $b_j=0$.
+
+The prime set enters the argument twice. First we use (1) to obtain
+a rank bound. The resulting integer denominators can then be studied
+at \emph{all} primes, without any sequence congruence outside
+$\mathcal P$. After fixing $D$ we return to $\mathcal P$ to select the
+primes in (2). This separation allows long gaps in the prime set.
+
+\paragraph{Shift convention.}
+Extend $b$ by zero at negative indices once and for all. We work on
+sequences indexed by $\mathbb Z$ and zero sufficiently far to the left.
+We retain every term that a shift moves to a negative index. Put
+\[
+ (Ex)_n=x_{n+1},\qquad (Nx)_n=nx_n,\qquad X_j=B_j(N)b .
+\]
+Thus $P(N)E^i=E^iP(N-i)$. Every nonzero polynomial $g(E)$ over a
+field acts injectively. At the first nonzero index of $x$ shifted
+left by $\deg g$, only the leading term contributes. We may assume
+$b\ne0$, since otherwise (1) proves the theorem.
+
+\section{Two estimates for the same minor}
+
+We adapt the choice of a minor with least possible sum of row indices
+from Shen \cite[Lemma~5.1]{Shen2026Ruzsa}. We work with shifts of the
+initial differences. Their original rows already supply the prime
+factors from $\mathcal P$. A single binomial transformation of the
+nonnegative rows then allows us to use the growth bound for $a$ without
+changing the selected determinant.
+
+Choose $0<t<w<u<\beta$ with $\rho<e^t$ and $w-t<1$. There are constants
+$A,B\ge 0$ such that, for every integer $n\ge 0$,
+\[
+  \theta_{\mathcal P}(n)\ge un-A,\qquad |a_n|\le e^{B+tn}.
+\]
+For an integer $R\ge 1$, consider the $(R+1)^2$ integral columns
+$E^iX_j$ with $0\le i,j\le R$. Number the rows by $v=n+R$,
+starting at $v=0$, since all entries with $n<-R$ vanish.
+
+\paragraph{Divisibility.}
+Fix any $d\ge 1$ of these columns that are linearly independent over
+$\mathbb Q$. Their rows span $\mathbb Q^d$, since a nonzero vector
+annihilated by every row would give a dependence among the columns.
+Choose a nonsingular square submatrix $G$ of order $d$ for which the
+sum $S=\sum_{\alpha=1}^d v_\alpha$ of the row numbers is minimal.
+At $n\ge 0$ the entry of $E^iX_j$ is
+$\binom{n+i}{j}b_{n+i}$. By (1) the entire row is divisible by
+the product of the primes in $\mathcal P$ up to $n$. Factoring these
+products out of the determinant leaves a nonzero integer. Hence
+\[
+  \log|\det G|
+  \ge \sum_{\alpha=1}^d
+      \theta_{\mathcal P}\bigl(\max\{0,v_\alpha-R\}\bigr)
+  \ge uS-(uR+A)d. \tag{3}
+\]
+
+\paragraph{Size.}
+For $n\ge 0$, replace the entry $x_n$ of each column $x$ by
+\[
+  \lambda_n(x)=\sum_{k=0}^n\binom nk x_k,
+\]
+leaving the negative indices untouched. Select the same rows as for
+$G$. In the multilinear expansion of the new determinant, any term
+using an earlier row has either two equal rows or a smaller sum of row
+numbers, so it vanishes. The coefficient of the original determinant
+is one.
+
+Put $z_j(n)=\lambda_n(X_j)$. For $n\ge j$ we have
+\[
+  z_j(n)=\binom nj\sum_{k=j}^n\binom{n-j}{k-j}b_k
+        =\binom nj(\Delta^j a)_{n-j}.
+\]
+The first equality follows by multiplying the two binomial coefficients,
+and the second by expanding the shift $(1+\Delta)^{n-j}$ on
+$\Delta^j a$. For $0\le n<j$ we have $z_j(n)=0$.
+Pascal's identity gives
+$\lambda_{n+1}(x)-\lambda_n(x)=\lambda_n(Ex)$, whence
+$\lambda_n(E^iX_j)=\Delta^i z_j(n)$ for all $n\ge 0$.
+For $n\ge j$ the $j$th difference above has modulus at most
+$2^j e^{B+tn}$. Using
+$\binom nj(w-t)^j\le (1+w-t)^n\le e^{(w-t)n}$
+and expanding the $i$th difference, we obtain
+\[
+  |\Delta^i z_j(n)|
+  \le e^{B+wn}\left(\frac{2}{w-t}\right)^j(1+e^w)^i
+  \qquad(n\ge 0).
+\]
+For $n<0$ every nonzero entry has the form $\binom kj b_k$ with
+$0\le k=n+i<R$. Here $\binom kj\le 2^k$ and expansion of
+$b_k=(\Delta^k a)_0$ gives $|b_k|\le e^B(1+e^t)^k$.
+Thus all entries in row $v$ have modulus at most $e^{wv+O(R)}$,
+uniformly in the choice of columns. Expanding the determinant gives
+\[
+  \log|\det G|\le wS+O(Rd)+\log(d!).
+\]
+
+Combining the two bounds yields $(u-w)S\le O(Rd)+\log(d!)$.
+The row numbers are distinct and nonnegative, so $2S\ge d(d-1)$.
+Consequently
+\[
+  \log(d!)\le d\log d\le \tfrac14(u-w)d^2+O(d)
+      \le \tfrac12(u-w)S+O(d).
+\]
+It follows that $S=O(Rd)$ and hence
+\[
+  d=O(R),\qquad S=O(R^2),\qquad 0<|\det G|\le e^{O(R^2)}.
+  \tag{4}
+\]
+
+\section{A fixed recurrence and a common denominator}
+
+\paragraph{Minimal degree.}
+For large $R$, (4) gives a nontrivial rational relation among the
+$(R+1)^2$ columns. Since $B_0,\ldots,B_R$ form a basis for the
+polynomials of degree at most $R$, this is a relation among
+$E^iN^k b$. Among \emph{all} nonzero finite relations of this form
+over $\mathbb Q$, with arbitrary nonnegative shifts, choose one of
+least degree $r$ in $N$. Clear denominators and cancel the common
+power of $E$ on the left, using injectivity. We obtain
+\[
+  \begin{gathered}
+    \mathcal R b=0,\qquad
+    \mathcal R=\sum_{\ell=0}^M E^\ell R_\ell(N)
+              =\sum_{k=0}^r q_k(E)N^k,\\
+    H=R_0\ne 0,\qquad Q=q_r\ne 0 .
+  \end{gathered}
+  \tag{5}
+\]
+All coefficient polynomials are integral. Fix $M\ge 1$ as an upper
+bound for the shifts, allowing $R_M=0$. Since $b\ne 0$ and $Q(E)$
+is injective, $r\ge 1$. By the minimality of $r$, the components
+$Y_k=N^k b$ of
+$Y=(b,Nb,\ldots,N^{r-1}b)^{\mathrm t}$ are linearly independent
+over $\mathbb Q[E]$.
+
+\paragraph{Reduction of the degree.}
+We calculate with formal sums in which all powers of $E$ are on the
+left. The multiplication rule is
+\[
+  \bigl(E^i f(N)\bigr)\bigl(E^\ell g(N)\bigr)
+      =E^{i+\ell} f(N-\ell)g(N).
+\]
+This rule is associative and agrees with composition on sequences.
+We write $Q$ for $Q(E)$ when it acts as a multiplier. If the current
+expression $V$ has $N$-degree $j\ge r$ and leading coefficient
+$A_j(E)$, make the replacement
+\[
+  V\longmapsto QV-A_j(E)N^{j-r}\mathcal R. \tag{6}
+\]
+The translation $N\mapsto N-\ell$ preserves the leading coefficient
+of each power of $N$. Thus the coefficient of $N^j$ cancels, while
+the degree in $E$ increases by at most $M$. On applying the new
+expression to $b$ we get $Q(Vb)$ by (5). Once the degree is below
+$r$, simply multiply by $Q$ at each remaining step.
+Starting with $B_j(N)$, perform $L$ steps for each $0\le j\le L$.
+Since $r\ge 1$, the resulting expressions have $N$-degree below $r$.
+They give coordinate rows
+\[
+  Q^L X_j=W_{j,L}(E)Y,\qquad
+  W_{j,L}\in\mathbb Q[E]^r,\qquad
+  \deg W_{j,L}\le ML\quad(0\le j\le L).
+  \tag{7}
+\]
+Here the degree of a row is the largest degree of its entries.
+Independence of the components of $Y$ makes each row unique.
+
+\paragraph{One minor for all prime divisors.}
+For $L\ge 1$ let $d_L$ be the least positive integer clearing every
+coefficient of every row in (7). Consider the full family of columns
+\[
+  E^i Y_k,\qquad 0\le i<(M+1)L,\qquad 0\le k<r .
+\]
+These $r(M+1)L$ columns are independent over $\mathbb Q$.
+Take $R=\max\{(M+1)L,r\}$ and choose a new minor $G$ of least
+row-number sum using \emph{all} these columns. The argument of
+Section~2 applies directly to this family. Indeed, for each $k<r$,
+$T^k$ is an integral combination of $B_0,\ldots,B_k$, with
+coefficients given by the initial differences of $T^k$. These fixed
+combinations preserve row divisibility and change the size bounds
+by at most a constant factor depending on $r$. Thus (4) holds for
+this $G$, which we now keep fixed.
+
+Put $U_j=d_L W_{j,L}\in\mathbb Z[E]^r$. For any prime $\ell\mid d_L$,
+minimality of $d_L$ gives some $j$ for which $U_j$ is nonzero modulo
+$\ell$. Write each of the $L$ rows $E^iU_j$, $0\le i<L$, as a
+column of coefficients in the basis indexed by the pairs above.
+All powers of $E$ fit, since $ML+L-1<(M+1)L$. These columns are
+independent modulo $\ell$. Indeed, a dependence would give a
+polynomial of degree less than $L$ annihilating a nonzero component
+of $U_j$ in $\mathbb F_\ell[E]$. Complete them with standard basis
+columns to an integral square matrix $V_\ell$ with
+$\ell\nmid\det V_\ell$.
+
+The first $L$ columns of $GV_\ell$ are the restrictions of
+$d_L E^i Q^L X_j$ to the chosen original rows. Every entry of these
+columns is divisible by $d_L$. Taking determinants gives
+$v_\ell(\det G)\ge L v_\ell(d_L)$, where $v_\ell$ denotes the
+exponent of $\ell$. Although $j$ and $V_\ell$ may vary with $\ell$,
+the determinant on the left is the same for all $\ell$. Since
+$R=O(L)$, (4) gives a constant $C$ independent of $L$ such that
+\[
+  d_L^L\mid\det G,\qquad \log d_L\le CL\quad(L\ge 1).
+  \tag{8}
+\]
+
+\section{Reduction of a falling factorial modulo many primes}
+
+In this section and the next, primes range over \emph{all} primes.
+We use only the integer denominators and the formal recurrence
+obtained above. Write $\theta(x)=\sum_{p\le x}\log p$.
+
+\paragraph{Two elementary bounds.}
+We shall use
+\[
+  \theta(x)\le C_\theta x\quad(x\ge 0),\qquad
+  \sum_{p\le n}\frac{\log p}{p}\ge \log n-O(1)\quad(n\ge 1).
+  \tag{9}
+\]
+For the first bound take $C_\theta=\log 4$. To prove
+$\prod_{p\le n}p\le 4^n$ by induction, start with $n=0,1$.
+For $n=2m$, the product over $(m,2m]$ divides
+$\binom{2m}{m}\le 4^m$. For $n=2m+1\ge 3$, the product over
+$(m+1,2m+1]$ divides $\binom{2m+1}{m}\le 4^m$, since the two
+central coefficients are equal. Applying induction at $m$ and $m+1$,
+respectively, proves the claim.
+
+Multiplication of $(1+1/j)^j\le e$ for $1\le j<n$ gives
+$n^n/n!\le e^{n-1}$. Counting multiples of prime powers gives
+$v_p(n!)=\sum_{a\ge 1}\lfloor n/p^a\rfloor\le n/(p-1)$.
+Consequently
+\[
+  \log n-1\le \frac{\log(n!)}{n}
+             \le \sum_{p\le n}\frac{\log p}{p-1}.
+\]
+For $\phi(x)=(2+\log x)/x$, the inequality
+$p\log(p/(p-1))\le p/(p-1)\le 2$ implies
+\[
+  \frac{\log p}{p(p-1)}\le \phi(p-1)-\phi(p).
+\]
+The same inequality holds with any integer at least two in place
+of $p$, so the sum of these errors is at most $\phi(1)=2$ by
+telescoping. This proves the second bound in (9).
+
+\paragraph{An integral identity.}
+Fix $n\ge r$ and put $P_n(T)=\prod_{j=0}^{n-1}(T-j)=n!B_n(T)$.
+Starting with $P_n(N)$, use the $n$ steps of the reduction in
+Section~3, keeping track of the multiples of $\mathcal R$ subtracted
+in (6). This gives a formal identity
+\[
+  \begin{gathered}
+    Q^n P_n(N)=\left(\sum_{i\ge 0} E^i A_i(N)\right)\mathcal R+V,\\
+    \deg A_i\le n-r,\qquad \deg_N V<r .
+  \end{gathered}
+  \tag{10}
+\]
+All sums are finite and all coefficients are integers. Each new
+left multiplier of $\mathcal R$ in (6) has $N$-degree at most $n-r$,
+and subsequent left multiplications by $Q$ preserve this bound.
+Applying (10) to $b$ and using uniqueness in (7) shows that the
+coefficient row of $V$ in $1,N,\ldots,N^{r-1}$ is $n!W_{n,n}$.
+
+For any prime $p$ with $v_p(d_n)<v_p(n!)$, every coefficient of $V$
+is therefore divisible by $p$. For primes $p\le n$ failing this
+inequality, we have
+$v_p(d_n)\ge\lfloor n/p\rfloor\ge n/(2p)$. Their total contribution
+to the sum in (9) is at most
+\[
+  \sum_{\substack{p\le n\\v_p(d_n)\ge v_p(n!)}}
+       \frac{\log p}{p}
+  \le \frac{2}{n}\log d_n\le 2C
+\]
+by (8). We also discard the finitely many primes for which every
+coefficient of $Q$ or every coefficient of $H$ is divisible by $p$.
+This costs a further bounded amount, independent of $n$.
+
+\paragraph{The least power of the shift.}
+For any remaining $p\le n$, reduce (10) coefficientwise modulo $p$,
+writing bars for reductions. At each power of $E$ we compare
+coefficients in the polynomial ring $\mathbb F_p[N]$. In particular,
+we impose no relation $N^p=N$ even when $n\ge p$.
+Since $\overline Q\ne 0$ and $P_n$ is monic, the left side is nonzero.
+On the right $\overline V=0$, so there is a least $i$ with
+$\overline A_i\ne 0$. In the product on the right, the pair of
+indices $j,\ell$ contributes
+\[
+  E^{j+\ell}\overline A_j(N-\ell)\overline R_\ell(N).
+\]
+Thus every power below $E^i$ has zero coefficient, and the
+coefficient of $E^i$ is $\overline A_i(N)\overline H(N)\ne 0$.
+The same power must occur first on the left, where its coefficient
+is a nonzero scalar multiple of $\overline P_n(N)$. Hence
+\[
+  \overline A_i(T)\overline H(T)=\lambda_p\overline P_n(T),
+  \qquad \lambda_p\in\mathbb F_p^\times .
+\]
+The degrees on the left are at most $n-r$ and $r$, respectively,
+and their sum is $n$. It follows that $\deg\overline H=r$ and that
+$\overline H$ splits into linear factors over $\mathbb F_p$,
+possibly with repetitions. By (9) and the bounded losses above,
+such primes exist for every sufficiently large $n$. In particular,
+(5) gives
+\[
+  \deg H=r,\qquad Q(0)=[T^r]H\ne 0. \tag{11}
+\]
+
+\section{Rational splitting by a lattice point count}
+
+Suppose $H$ has an irreducible factor over $\mathbb Q$ of degree
+$d\ge 2$. Choose a primitive integral representative
+$g(T)=\sum_{i=0}^d c_i T^i$ of this factor. Write
+$m_0 H=g h_0$ with $h_0\in\mathbb Z[T]$ and $m_0$ a positive
+integer, by clearing denominators. Since $g$ and its formal
+derivative $g'$ are coprime over $\mathbb Q$, there are
+$f_1,f_2\in\mathbb Z[T]$ and a nonzero integer $m_1$ with
+$f_1g+f_2g'=m_1$. Let $\mathcal G_n$ be the set of primes retained
+in Section~4 up to $n$, excluding also the divisors of $m_0m_1c_d$.
+Then $\overline g$ has degree $d$, divides the split polynomial
+$\overline H$, and is coprime to its derivative. In particular it
+has $d$ distinct roots in $\mathbb F_p$ for every $p\in\mathcal G_n$.
+The additional exclusions are fixed, so (9) gives
+\[
+  \sum_{p\in\mathcal G_n}\frac{\log p}{p}\ge \log n-O(1).
+  \tag{12}
+\]
+The set $\mathcal G_n$ itself may depend on $n$.
+
+\paragraph{A product over ordered pairs.}
+Take $n=h^2$ for a positive integer $h$. In this count $a,b$ denote
+integer coordinates. For every ordered pair of distinct points in
+$\{0,\ldots,h-1\}^2$ with difference $(a,b)$, include in the product
+$Z$ one factor $|G(a,b)|$, where
+\[
+  G(a,b)=\sum_{i=0}^d c_i a^i b^{d-i}.
+\]
+If $b\ne 0$, then $G(a,b)=b^d g(a/b)\ne 0$ because $g$ has no
+rational root. If $b=0$, then $G(a,b)=c_d a^d\ne 0$. Thus $Z$ is
+a positive integer. Its $n(n-1)$ factors are each at most
+$h^d\sum_i|c_i|$, so
+\[
+  \log Z\le d n^2\log h+O(n^2). \tag{13}
+\]
+
+\paragraph{Counting contributions from the roots.}
+Fix $p\in\mathcal G_n$. For a root $z$ of $\overline g$, group the
+points $(x,y)$ by the residue of $x-zy$ modulo $p$. If the class
+sizes are $m_c$ for $c\in\mathbb F_p$, the number of ordered pairs
+of distinct points in the same class is
+\[
+  \sum_c m_c(m_c-1)=\sum_c m_c^2-n\ge n^2/p-n
+\]
+by Cauchy--Schwarz. Each such pair satisfies $a\equiv zb\pmod p$
+and hence $p\mid G(a,b)$. If a pair is counted for two distinct
+roots, then $p\mid a$ and $p\mid b$. Homogeneity gives
+$p^d\mid G(a,b)$ in that case, covering all $d$ possible counts.
+Summing first over roots and then over primes yields
+\[
+  \begin{aligned}
+    v_p(Z)&\ge d(n^2/p-n) \qquad (p\in\mathcal G_n),\\
+    \log Z
+      &\ge d n^2\sum_{p\in\mathcal G_n}\frac{\log p}{p}
+             -d n\sum_{p\in\mathcal G_n}\log p\\
+      &\ge d n^2\log n-O(n^2).
+  \end{aligned}
+\]
+Indeed, the first sum loses at most a constant in (12), and the
+subtracted term is bounded by $dn\theta(n)\le dC_\theta n^2$.
+Since $\log n=2\log h$, this contradicts (13) as $h\to\infty$.
+
+Every irreducible factor of $H$ over $\mathbb Q$ is therefore linear.
+By (11) we can write, with $\lambda\in\mathbb Q^\times$,
+\[
+  H(T)=\lambda J(T),\qquad
+  J(T)=\prod_{\nu=1}^r(v_\nu T-u_\nu),\qquad
+  D=\max_{1\le\nu\le r}\{1,|u_\nu|,v_\nu\}.
+  \tag{14}
+\]
+Here $u_\nu\in\mathbb Z$ and $v_\nu\in\mathbb Z_{>0}$, and roots
+are listed with multiplicity. The integer $D$ is now fixed,
+independently of the bound $U$ in (2).
+
+\section{Choosing a prime from the prescribed set}
+
+We now return to the primes in $\mathcal P$. The choice below adapts
+\cite[Lemma~4.1]{Shen2026Ruzsa}. In our setting a dyadic interval
+may contain no primes of $\mathcal P$, so we choose a dilation factor
+using the lower bound from Section~2.
+
+\begin{lemma}\label{lem:select}
+For any fixed integer $A_*\ge1$ and any $U\ge0$, there are an integer
+$L$ and a prime $p\in\mathcal P$ such that
+\[
+ U<p\le L<p^2,\qquad (v_p(d_L)+1)p A_*\le L . \tag{15}
+\]
+\end{lemma}
+
+\begin{proof}
+Fix an integer $H_*>1$ with $uH_*>C_\theta+1$. By (9) and the choice
+of $u$, for every sufficiently large integer $y$ we have
+\[
+ \theta_{\mathcal P}(H_*y)-\theta_{\mathcal P}(y)
+ \ge (uH_*-C_\theta)y-A\ge y .
+\]
+Take an integer $k>H_*A_*(C+C_\theta)$, then choose a sufficiently
+large integer $y_0>\max\{U,H_*^k\}$. Put $L=H_*^k y_0$.
+If the valuation bound in (15) failed for every $p\in\mathcal P$
+in $(y_0,L]$, each of the disjoint intervals $(y,H_*y]$ with
+$y=H_*^i y_0$, $0\le i<k$, would give
+\[
+ \sum_{\substack{y<p\le H_*y\\p\in\mathcal P}}
+ (v_p(d_L)+1)\log p
+ \ \ge\ \frac{L}{H_*y A_*}
+ \big(\theta_{\mathcal P}(H_*y)-\theta_{\mathcal P}(y)\big)
+ \ \ge\ \frac{L}{H_* A_*}.
+\]
+All intervals use the same $d_L$. Their total is at most
+$\log d_L+\theta_{\mathcal P}(L)\le(C+C_\theta)L$, contradicting
+the choice of $k$. Any prime so obtained exceeds $y_0$, and
+$L<y_0^2$.
+\end{proof}
+
+\paragraph{Reserving enough rows.}
+Fix the integers
+\[
+ a_*=r^2M+1,\qquad \kappa=r a_*,\qquad A_*=\kappa+r+1 .
+\]
+Given $U$ in (2), use Lemma~\ref{lem:select}, increasing $U$ first
+to ensure $p>\max\{r,|Q(0)|,D(a_*+2)\}$. Set $s=a_*p$. In particular
+\[
+ D(p+s)+D<p^2,\qquad rs=\kappa p . \tag{16}
+\]
+We allow $p$ to divide $d_L$. Write $\nu_p=v_p(d_L)$, and for an
+integral polynomial $h$ let $v(h)$ be the minimum valuation at $p$
+of its coefficients, with $v(0)=+\infty$. This valuation is additive
+on products, since after removing the common powers of $p$ the two
+reductions have nonzero product.
+
+For $r-1\le t\le L$ let $\mu_t$ be the minimum of $v$ on the
+determinants formed from $r$ of the rows
+$U_j=d_LW_{j,L}$, $0\le j\le t$.
+For $j<r$ the reduction in Section~3 only multiplies by $Q$.
+Thus the first $r$ rows form a lower triangular matrix with diagonal
+entries $d_L Q^L/j!$ for $0\le j<r$. As $p>r$ and $p\nmid Q(0)$,
+\[
+ 0\le\mu_t\le r\nu_p .
+\]
+Starting at $\kappa p$ we can take $r\nu_p+1$ steps of length $p$,
+since $(\kappa+r\nu_p+1)p\le L$ by (15).
+The nonincreasing integers $\mu_t$ cannot decrease strictly at
+every step. Thus, as in \cite[Section~4.2]{Shen2026Ruzsa}, there is a
+$K\ge rs$ with $K+p\le L$ and $\mu_K=\mu_{K+p}$.
+
+\section{Descent of the selected indices}
+
+Among the choices of $r$ rows with indices $j_1,\ldots,j_r\le K$
+attaining $\mu_K$, choose one minimizing $\sum_i j_i$.
+Write $\Gamma$ for their determinant in this order, $\gamma=v(\Gamma)$
+and $G_*=\Gamma/p^\gamma$. For $0\le u\le K+p$, let $T_{u,i}$ be
+the determinant obtained by replacing row $i$ with $U_u$, divided
+by $p^\gamma$. A repeated row gives zero. The equality of the two
+minima gives integrality. If $u<j_i$, a replacement attaining the
+same valuation would lower the index sum. Hence
+\[
+ \begin{gathered}
+ T_{u,i}\in\mathbb Z[E],\quad T_{j_i,i}=G_*,
+ \quad\overline{G_*}\ne0,\\
+ u<j_i\quad\Longrightarrow\quad\overline{T_{u,i}}=0.
+ \end{gathered} \tag{17}
+\]
+Here and below bars mean coefficientwise reduction modulo $p$.
+
+We will use the following two consequences of linearity, with all
+integer indices $u$ between $0$ and $K+p$ and $f_u\in\mathbb Q[E]$:
+\[
+ \begin{aligned}
+ G_*X_u&=\sum_{i=1}^r T_{u,i}X_{j_i},\\
+ \sum_u f_u X_u=0&\quad\Longrightarrow\quad
+             \sum_u f_u T_{u,i}=0\qquad(1\le i\le r).
+ \end{aligned} \tag{18}
+\]
+Indeed, Cramer's rule first gives $G_*U_u=\sum_i T_{u,i}U_{j_i}$.
+Multiply by $Y$ and cancel the injective $d_LQ^L$ to get the first
+identity. Conversely, multiplying a relation among the $X_u$ by
+$d_LQ^L$ gives $(\sum_u f_u U_u)Y=0$. Independence of the
+components of $Y$ gives $\sum_u f_u U_u=0$. Expand in the replaced
+row to get the second assertion.
+
+\begin{lemma}\label{lem:descent}
+If $j_i\ge p$, the index $j_i-p$ is also selected. In particular
+$\max_i j_i<rp$.
+\end{lemma}
+
+\begin{proof}
+For $h\in\mathbb Z[E]$ and $n\ge0$ we have
+\[
+ B_p(N)h(E)X_n=
+ \binom{n+p}p h(E)X_{n+p}+\sum_{u<n+p} h_u(E)X_u , \tag{19}
+\]
+where $h_u\in\mathbb Z[E]$ and $p\mid h$ implies $p\mid h_u$.
+To see this, for each term $h_t E^t$ expand
+$B_p(T-t)B_n(T)$ in the binomial basis.
+Its values at nonnegative integers are integral even when $T-t$
+is negative, by $\binom{-m}{p}=(-1)^p\binom{m+p-1}{p}$ for $m>0$.
+Thus its initial differences are integers. Comparing leading
+coefficients gives the top binomial coefficient in (19),
+independently of $t$.
+
+Fix $i$ with $j_i\ge p$ and put $q=j_i-p$.
+Apply $B_p(N)$ to the first identity of (18) at $u=q$.
+Expand both sides by (19). All indices are at most $K+p$.
+By the second part of (18) we can replace every $X_u$ in the
+resulting relation by $T_{u,i}$. Only now do we reduce modulo $p$.
+
+On the left, (17) kills all lower terms, leaving
+$\binom{j_i}p\overline{G_*}^{\,2}\ne0$.
+Indeed, write $j_i=wp+z$ with $0\le z<p$. Since $p\le j_i<p^2$,
+we have $1\le w<p$, and comparison of the coefficients of $T^p$ in
+$(1+T)^{j_i}\equiv(1+T^p)^w(1+T)^z$ gives
+$\binom{j_i}p\equiv w\pmod p$.
+
+On the right, if $j_k>q$ then $p\mid T_{q,k}$ by (17), so every
+coefficient in (19) for that term vanishes modulo $p$.
+If $j_k<q$ then every index in the expansion is at most $j_k+p<j_i$,
+so every corresponding $\overline{T_{u,i}}$ vanishes.
+Thus some $j_k=q$. Repeating the descent from any selected index $j$
+produces $\lfloor j/p\rfloor+1$ distinct selected indices. There
+are only $r$ of them.
+\end{proof}
+
+\section{Two positions for the last nonzero term}
+
+\paragraph{The least surviving power of the shift.}
+Put $l=rp\le K$. Lemma~\ref{lem:descent} allows us to use (7) at
+both lengths $l$ and $L$ for all selected indices.
+By uniqueness, $W_{j,L}=Q^{L-l}W_{j,l}$ for $j\le l$. Thus
+\[
+ d_l^r\Gamma=d_L^r Q^{r(L-l)}
+          \det(d_l W_{j_i,l})_{i=1}^r .
+\]
+The last determinant is nonzero and has degree at most
+$rMl=r^2Mp<s$. Remove the full common power of $p$ on each side,
+including the contributions of $d_l$ and $d_L$. These powers agree
+by additivity of $v$. After reduction the constant factors are
+units. Since $p\nmid Q(0)$, powers of $\overline Q$ do not change
+the least exponent with nonzero coefficient. Hence this exponent
+$i_0$ in $\overline{G_*}$ satisfies $i_0<s$.
+
+\paragraph{Preserving the last term.}
+If $\overline b=0$, (2) holds for this prime. Otherwise let $m$
+be the last index with $\overline b_m\ne0$. By (1), $0\le m<p$.
+Suppose $m>D$. Using (14), define
+\[
+ F(T)=p^{-rs/p}\prod_{t=0}^{s-1}J(T+t),\qquad x=F(N)b . \tag{20}
+\]
+For each $\nu$ and each $0\le h<s/p$, the $p$ factors
+$v_\nu(T+t)-u_\nu$ with $hp\le t<(h+1)p$ run through all
+residues modulo $p$ at every integer $T$, since $1\le v_\nu\le D<p$.
+There are $rs/p$ such blocks, so $F$ is integer-valued.
+At $T=m$ the unique multiple of $p$ in each block is not divisible
+by $p^2$, because (16) and $m>D$ give
+\[
+ 0<v_\nu(m+t)-u_\nu\le D(p+s)+D<p^2.
+\]
+Consequently $p\nmid F(m)$ and $\overline x$ still ends at $m$.
+This use of the second power of $p$ is related to the two-digit
+comparison in \cite[Section~2]{Shen2026Ruzsa}.
+
+Write $F=\sum_{u=0}^{rs} f_u B_u$. The coefficients $f_u$ are
+integers, being initial differences. As $rs\le K$, (18) yields
+\[
+ G_*x=\sum_{i=1}^r V_i X_{j_i},\qquad
+ V_i=\sum_{u=0}^{rs} f_u T_{u,i}\in\mathbb Z[E]. \tag{21}
+\]
+
+\paragraph{Forcing a shift of at least $s$.}
+For $0\le k\le s$ we claim that
+\[
+ \left(\prod_{0\le t<k}J(N+t)\right)b
+   =\sum_{\ell\ge k}E^\ell P_{k,\ell}(N)b,\qquad
+   \deg P_{k,\ell}\le rk ,
+\]
+with a finite sum over $\ell$ and rational coefficients.
+Start with $P_{0,0}=1$. On multiplying by $J(N+k)$, a term with
+$\ell>k$ acquires the factor $J(N+k-\ell)$ to the right of $E^\ell$.
+For $\ell=k$, (5) and (14) give
+\[
+ E^k P_{k,k}(N)J(N)b
+ =-\lambda^{-1}\sum_{j=1}^M
+ E^{k+j}P_{k,k}(N-j)R_j(N)b .
+\]
+Every new shift is at least $k+1$ and degrees increase by at most $r$.
+This proves the claim by induction.
+
+At $k=s$, expand $p^{-rs/p}P_{s,\ell}=\sum_{u=0}^{rs}c_{\ell u}B_u$
+over $\mathbb Q$. Subtracting the resulting expression for $x$ from
+the first expansion gives
+\[
+ \sum_{u=0}^{rs}\left(f_u-\sum_{\ell\ge s}c_{\ell u}E^\ell\right)X_u=0.
+\]
+The second implication in (18) now gives
+$V_i=\sum_{\ell\ge s,u}c_{\ell u}E^\ell T_{u,i}$.
+Thus the coefficients of $E^0,\ldots,E^{s-1}$ in $V_i$ vanish over
+$\mathbb Q$. Since $V_i$ is integral, $E^s$ divides $V_i$ in
+$\mathbb Z[E]$. No reduction of the rational $c_{\ell u}$ is needed.
+
+Reduce (21) modulo $p$. The left side ends at $m-i_0$, since the
+term of degree $i_0$ in $\overline{G_*}$ is the only one contributing
+there. Each $\overline X_{j_i}$ vanishes beyond $m$, so the right
+side vanishes beyond $m-s$. This is impossible since $i_0<s$, even
+when $m-i_0<0$. We conclude that $m\le D$. The bound $U$ was
+arbitrary, proving (2). By (1), the polynomial
+\[
+ f(T)=\sum_{j=0}^D b_j B_j(T)
+\]
+satisfies $a_n=f(n)$ on all of $\mathbb N$. This completes the proof
+of Theorem~\ref{thm:main}.\hfill$\square$
+
+\section{Density limits, sharpness and gaps}
+
+\paragraph{Convergent density.}
+Suppose $\theta_{\mathcal P}(x)/x\to\alpha>0$.
+Then $\rho<e^\alpha$ is equivalent to $a_n=O(c^n)$ for some
+$0<c<e^\alpha$. In one direction choose $\rho<c<e^\alpha$
+and absorb the finitely many exceptional terms into the constant.
+In the other take $n$th roots. Theorem~\ref{thm:main} therefore gives
+\cite[Conjecture~1.7]{Kuperberg2022}. Taking all primes gives
+$\alpha=1$ by the prime number theorem. Taking the primes congruent
+to $1$ modulo $4$ gives $\alpha=1/2$ by the prime number theorem for
+arithmetic progressions. These evaluations use prime distribution
+theorems. The proof of Theorem~\ref{thm:main} itself only uses (9)
+and the assumed lower density.
+
+\paragraph{An endpoint sequence for each fixed set.}
+For related constructions see the discussion after Definition~1.6
+in \cite{Kuperberg2022}, \cite[Theorem~1(iv)]{DelaygueRivoal2021}
+and \cite[Proposition~8.1]{Shen2026Ruzsa}.
+Set $M_n=\prod_{p\in\mathcal P,\,p\le n}p$, with empty product $1$.
+Choose successive integers $a_n$ starting at $n=0$ by requiring
+\[
+ M_n\le a_n<2M_n,\qquad
+ a_n\equiv a_{n-p}\pmod p\quad(p\in\mathcal P,\ p\le n).
+\]
+The residues involve earlier terms only. The Chinese remainder
+theorem gives exactly one choice in the indicated interval.
+Replacing $n$ by $n+p$ gives the required congruences, and
+\[
+ 0\le\log a_n-\theta_{\mathcal P}(n)<\log 2.
+\]
+When the density tends to $\alpha>0$, we obtain
+$a_n^{1/n}\to e^\alpha>1$, ruling out even eventual agreement
+with a polynomial. Thus strict inequality is necessary for every
+fixed set with a positive density limit.
+
+\paragraph{An oscillating example.}
+Let $\mathcal P$ consist of the primes in
+$\bigcup_{k\ge0}(4^k,2\cdot4^k]$. At $y=4^k$ the prime number
+theorem gives
+$\theta_{\mathcal P}(y)=\sum_{i<k}(4^i+o(4^i))=y/3+o(y)$.
+Indeed, after deleting a fixed initial segment, the sum of the
+errors is bounded by an arbitrarily small multiple of the geometric
+sum. Using the same theorem between $y$ and $2y$ gives, uniformly,
+\[
+ \frac{\theta_{\mathcal P}(x)}{x}=
+ \begin{cases}
+  1-2y/(3x)+o(1), & y\le x\le 2y,\\
+  4y/(3x)+o(1),   & 2y\le x\le 4y .
+ \end{cases}
+\]
+The lower and upper limits are $1/3$ and $2/3$.
+For every subset $\mathcal Q\subseteq\mathcal P$ we have
+$\theta_{\mathcal Q}(2y)=\theta_{\mathcal Q}(4y)$.
+If $\theta_{\mathcal Q}(x)/x$ has a limit, that limit equals
+half itself and hence is zero. Thus one cannot obtain a positive
+density limit simply by discarding primes from this set.
+The theorem applies for $\rho<e^{1/3}$, while the construction
+above has $\rho=e^{2/3}$. We do not determine the optimal
+threshold for this example.
+
+\section*{Formal verification and provenance}
+A Lean 4.37.1 formalization with Mathlib revision
+\texttt{58f6e1abecd1} proves Theorem~\ref{thm:main} and (2).
+The declaration \texttt{DirectionSeven.real\_cutoff} uses a real
+cutoff in the definition of lower density. The code works directly
+with powers in the growth estimate and uses a resultant for the
+coprimality step. The examples and endpoint argument in Section~9
+are separate paper arguments.
+The development draws on Shen's implementation \cite{Shen2026Lean}.
+In particular, an earlier version used its finite-difference estimate.
+The present proof of that estimate expands the difference as a binomial
+sum. The formalization does not import Shen's theorem.
+
+OpenAI's Codex were used extensively to develop the
+mathematical arguments, generate the Lean proofs and draft the text.
+Reviews using Codex and DeepSeek helped identify
+steps needing clarification. The local Lean build was checked by
+replaying the project declarations with the same Lean kernel over
+Mathlib. As of this version, no part of the proof has been checked
+and understood step by step by a human.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{Delaygue2026}
+\'E. Delaygue.
+On Ruzsa's conjecture on congruence preserving functions.
+\emph{Bull. Lond. Math. Soc.} \textbf{58} (2026), e70332.
+\href{https://doi.org/10.1112/blms.70332}{doi:10.1112/blms.70332}.
+
+\bibitem{DelaygueRivoal2021}
+\'E. Delaygue and T. Rivoal.
+On primary pseudo-polynomials (around Ruzsa's conjecture).
+\emph{Int. J. Number Theory} \textbf{18} (2022), 1613--1636.
+\href{https://arxiv.org/abs/2102.01534v2}{arXiv:2102.01534v2}.
+
+\bibitem{Kuperberg2022}
+V. Kuperberg.
+On pseudo-polynomials divisible only by a sparse set of primes
+and $\alpha$-primary pseudo-polynomials.
+\emph{J. Number Theory} \textbf{241} (2022), 531--541.
+\href{https://doi.org/10.1016/j.jnt.2022.04.006}{doi:10.1016/j.jnt.2022.04.006}.
+
+\bibitem{Ruzsa1971}
+I. Z. Ruzsa.
+On congruence preserving functions (in Hungarian).
+\emph{Mat. Lapok} \textbf{22} (1971), 125--134.
+
+\bibitem{Shen2026Ruzsa}
+C. Shen.
+Ruzsa's conjecture on congruence-preserving sequences.
+Hexagon preprint,
+\href{https://hexagonmath.org/2612.05857v1}{hexagon:2612.05857v1}
+(2026).
+
+\bibitem{Shen2026Lean}
+C. Shen.
+\emph{Ruzsa's conjecture on congruence-preserving integer sequences
+and its prime-step generalization}.
+\href{https://github.com/churuishen01-eng/ruzsa-conjecture-lean/tree/d3faece8142ece3ce8a99d5e1f3927209d3bdd4b}{Lean repository, revision \texttt{d3faece8142e}}
+(2026), file \texttt{RuzsaStandalone.lean}.
+\end{thebibliography}
+\end{document}
